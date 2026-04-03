@@ -1,29 +1,49 @@
 {
   "expo": {
     "name": "FinTrack",
-    "slug": "FinTrack",
+    "slug": "fintrack-expense-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1A56DB"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fintrack.app",
+      "infoPlist": {
+        "NSUserNotificationUsageDescription": "FinTrack uses notifications to send budget alerts and daily reminders."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1A56DB"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.fintrack.app",
+      "permissions": ["RECEIVE_BOOT_COMPLETED", "VIBRATE"]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1A56DB",
+          "defaultChannel": "fintrack"
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "scheme": "fintrack",
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }
